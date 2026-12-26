@@ -1,0 +1,50 @@
+# =========================
+# 1. Builder stage
+# =========================
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+RUN corepack enable && corepack prepare pnpm@10.28.0 --activate
+
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+
+COPY tsconfig.json ./
+COPY src ./src
+
+RUN pnpm run build
+
+# =========================
+# 2. Runner stage
+# =========================
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+
+RUN corepack enable && corepack prepare pnpm@10.28.0 --activate
+
+# Build tools needed for argon2's native binding on alpine/musl
+RUN apk add --no-cache python3 make g++
+
+COPY package.json pnpm-lock.yaml ./
+
+# Allow pnpm to run argon2's own build script (blocked by default in pnpm v10)
+RUN echo "only-built-dependencies[]=argon2" > .npmrc
+
+# Strip husky's "prepare" script so it doesn't try to run in a --prod install
+# (husky is a devDependency, stripped by --prod, so "prepare" would fail otherwise)
+RUN npm pkg delete scripts.prepare
+
+RUN pnpm install --prod --frozen-lockfile
+
+# Build tools no longer needed after native modules are compiled
+RUN apk del python3 make g++
+
+COPY --from=builder /app/dist ./dist
+
+EXPOSE 3000
+
+CMD ["node", "dist/server.js"]

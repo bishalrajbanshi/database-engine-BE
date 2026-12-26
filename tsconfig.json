@@ -1,0 +1,52 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "lib": ["ES2020"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "paths": {
+      "@modules/*": ["./src/modules/*"],
+      "@shared/*": ["./src/shared/*"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "src/modules/user/application/use-cases/profile-usecase/**",
+    "src/modules/user/application/dto/profile.dto.ts",
+    "src/modules/user/application/presenters/profile.presenter.ts",
+    "src/modules/user/domain/entities/profile.entity.ts",
+    "src/modules/user/domain/repositories/profile.repository.ts",
+    "src/modules/user/infrastructure/factory/profile.factory.ts",
+    "src/modules/user/infrastructure/repositories/profile.repository.ts",
+    "src/modules/user/infrastructure/validators/profile.validator.ts",
+    "src/modules/user/presentation/http/controller/profile.controller.ts",
+    "src/modules/user/presentation/http/routes/profile.routes.ts",
+    "src/shared/application/services/permission-enricher.service.ts",
+    "src/shared/application/services/resolve-document-permissions.service.ts",
+    "src/shared/domain/services/auto-complete-bill.service.ts",
+    "src/shared/domain/services/branch-access.service.ts",
+    "src/shared/domain/services/branch-lookup.service.ts",
+    "src/shared/domain/services/fiscal-year-context.service.ts",
+    "src/shared/domain/services/bill-number.service.ts",
+    "src/shared/domain/services/unit-conversion.service.ts",
+    "src/shared/infrastructure/jobs/fiscal-year-rollover.job.ts",
+    "src/shared/presentation/middlewares/branch.middleware.ts",
+    "src/shared/presentation/utils/list-permissions.ts",
+    "src/shared/presentation/http/bill-number/**",
+    "src/modules/notification/**"
+  ]
+}
